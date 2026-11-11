@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexoDev Studio | Software y Arquitectura Web a Medida</title>
+  <meta name="description"
+    content="NexoDev Studio: desarrollo de software y arquitectura web a medida con Python y Django. Webs institucionales, e-commerce y sistemas internos." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+
+  <!-- Tipografías: Montserrat (títulos) + Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Marca que JS está activo (evita ocultar contenido si JS falla) -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+  <!-- Barra de progreso de lectura (scrollytelling) -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="NexoDev Studio, ir al inicio">
+        <span class="logo__mark">N</span>
+        <span class="logo__text">NexoDev<span> Studio</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#por-que" class="nav__link">Por qué a medida</a>
+        <a href="#servicios" class="nav__link">Servicios</a>
+        <a href="#proceso" class="nav__link">Proceso</a>
+        <a href="#casos" class="nav__link">Casos</a>
+        <a href="#contacto" class="btn btn--gold btn--sm nav__cta">Hablemos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1. HERO — pantalla completa con partículas interactivas
+         ============================================================ -->
+    <section class="hero" id="inicio">
+      <canvas class="hero__canvas" id="particles" aria-hidden="true"></canvas>
+      <div class="hero__aurora" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="eyebrow reveal">Ingeniería de software · Arquitectura web</p>
+        <h1 class="hero__title reveal" style="--d:.1s">
+          No hacemos páginas web.<br />
+          <span class="text-gold">Construimos el motor digital</span> de tu negocio.
+        </h1>
+        <p class="hero__subtitle reveal" style="--d:.2s">
+          Desarrollo de software y arquitectura web a medida. Si tu negocio creció y las plantillas
+          prefabricadas ya no te sirven, estás en el lugar indicado.
+        </p>
+        <div class="hero__actions reveal" style="--d:.3s">
+          <a href="#contacto" class="btn btn--gold btn--lg">
+            Agendar una asesoría gratuita
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <a href="#por-que" class="scroll-hint" aria-label="Seguir leyendo">
+        <span class="scroll-hint__mouse"></span>
+        <span class="scroll-hint__text">Descubre más</span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         2. EDUCATIVA — ¿Por qué a medida?
+         ============================================================ -->
+    <section class="section" id="por-que">
+      <div class="container why">
+        <div class="why__text">
+          <p class="eyebrow reveal">¿Por qué a medida?</p>
+          <h2 class="section-title reveal" style="--d:.1s">
+            La diferencia entre <em>alquilar un local</em> y ser <span class="text-gold">el dueño del edificio.</span>
+          </h2>
+          <p class="lead reveal" style="--d:.2s">
+            La mayoría de las agencias usan plantillas prefabricadas. Es como alquilar una casa: es rápido,
+            pero nunca puedes modificarla del todo y, si el dueño cambia las reglas, tu negocio sufre.
+          </p>
+          <p class="lead reveal" style="--d:.3s">
+            Nosotros somos ingenieros. Programamos tu plataforma desde cero usando código puro y bases de
+            datos robustas (<strong>Python, Django, bases de datos relacionales</strong>). Esto significa que tu
+            web será ultrarrápida, 100% segura y podrá crecer sin límites a medida que tu empresa facture más.
+          </p>
+        </div>
+
+        <!-- Comparativa visual: Plantilla vs. A medida -->
+        <div class="compare">
+          <article class="glass compare__card compare__card--rent reveal" style="--d:.15s">
+            <header>
+              <span class="compare__tag">Plantilla</span>
+              <h3>Alquilar</h3>
+            </header>
+            <ul class="compare__list">
+              <li class="is-bad">Diseño igual al de miles de sitios</li>
+              <li class="is-bad">Plugins de terceros que se rompen</li>
+              <li class="is-bad">Lento a medida que crece</li>
+              <li class="is-bad">Depende de las reglas de otro</li>
+            </ul>
+          </article>
+
+          <article class="glass compare__card compare__card--own reveal" style="--d:.3s">
+            <header>
+              <span class="compare__tag compare__tag--gold">NexoDev</span>
+              <h3>Ser el dueño</h3>
+            </header>
+            <ul class="compare__list">
+              <li class="is-good">Diseñado para tu modelo de negocio</li>
+              <li class="is-good">Código propio, sin dependencias frágiles</li>
+              <li class="is-good">Escala con tu facturación</li>
+              <li class="is-good">El sistema es 100% tuyo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. SERVICIOS — lista vertical alternada
+         ============================================================ -->
+    <section class="section section--deep" id="servicios">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Nuestros servicios</p>
+          <h2 class="section-title reveal" style="--d:.1s">Cuatro formas de poner tu negocio <span class="text-gold">en
+              piloto automático.</span></h2>
+        </header>
+
+        <!-- Servicio 1 -->
+        <article class="service">
+          <div class="service__visual reveal reveal--left">
+            <!-- Animación: navegador + velocímetro de carga -->
+            <div class="glass mock mock--browser">
+              <div class="mock__bar"><i></i><i></i><i></i><span>tuempresa.com</span></div>
+              <div class="mock__body">
+                <div class="sk sk--title"></div>
+                <div class="sk sk--line"></div>
+                <div class="sk sk--line sk--short"></div>
+                <div class="sk sk--btn"></div>
+              </div>
+              <div class="mock__speed">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" class="ring-bg" />
+                  <circle cx="60" cy="60" r="50" class="ring-fg" />
+                </svg>
+                <div class="mock__speed-label"><strong>0.4s</strong><span>carga</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="service__text">
+            <span class="service__num reveal">01</span>
+            <h3 class="service__title reveal" style="--d:.1s">Tu Vidriera 24/7 <small>Web Institucional</small></h3>
+            <p class="reveal" style="--d:.2s">
+              No es solo una tarjeta de presentación online. Es un vendedor que no duerme. Diseñamos plataformas
+              que explican exactamente por qué el cliente debe elegirte a ti y no a tu competencia, optimizadas
+              para cargar en milisegundos en cualquier celular. Ideal para estudios, consultorios y empresas de
+              servicios.
+            </p>
+            <p class="price reveal" style="--d:.3s">Inversión desde <strong>$80 USD</strong></p>
+          </div>
+        </article>
+
+        <!-- Servicio 2 (alternado) -->
+        <article class="service service--reverse">
+          <div class="service__visual reveal reveal--right">
+            <!-- Animación: catálogo + notificación de pago -->
+            <div class="glass mock mock--shop">
+              <div class="shop-grid">
+                <div class="shop-item"><span></span><i></i></div>
+                <div class="shop-item"><span></span><i></i></div>
+                <div class="shop-item"><span></span><i></i></div>
+                <div class="shop-item"><span></span><i></i></div>
+              </div>
+              <div class="toast">
+                <span class="toast__icon">✓</span>
+                <div><strong>Pago aprobado</strong><small>Mercado Pago · $24.900</small></div>
+              </div>
+              <div class="stock-pill">Stock sincronizado</div>
+            </div>
+          </div>
+          <div class="service__text">
+            <span class="service__num reveal">02</span>
+            <h3 class="service__title reveal" style="--d:.1s">Tu Sucursal Automática <small>E-commerce y
+                Catálogos</small></h3>
+            <p class="reveal" style="--d:.2s">
+              Vender por internet no debería significar horas cargando productos a mano o perdiendo ventas porque
+              la página se colgó. Desarrollamos tiendas online con paneles administrativos privados y súper fáciles
+              de usar. Tú gestionas tu stock, nosotros nos encargamos de que los pagos con tarjeta o Mercado Pago
+              funcionen a la perfección y de manera segura.
+            </p>
+            <p class="price reveal" style="--d:.3s">Inversión desde <strong>$200 USD</strong></p>
+          </div>
+        </article>
+
+        <!-- Servicio 3 -->
+        <article class="service">
+          <div class="service__visual reveal reveal--left">
+            <!-- Animación: dashboard con barras + nodos back/front -->
+            <div class="glass mock mock--system">
+              <div class="sys-head">
+                <span>Panel de gestión</span><em>● En línea</em>
+              </div>
+              <div class="bars">
+                <span style="--h:45%"></span><span style="--h:70%"></span><span style="--h:55%"></span>
+                <span style="--h:85%"></span><span style="--h:65%"></span><span style="--h:95%"></span>
+              </div>
+              <div class="sys-nodes">
+                <span class="node">Front-end</span>
+                <span class="node-line"></span>
+                <span class="node node--gold">Back-end</span>
+                <span class="node-line"></span>
+                <span class="node">Base de datos</span>
+              </div>
+            </div>
+          </div>
+          <div class="service__text">
+            <span class="service__num reveal">03</span>
+            <h3 class="service__title reveal" style="--d:.1s">Software a Medida <small>y Sistemas Internos</small></h3>
+            <p class="reveal" style="--d:.2s">
+              Si gestionas tus reservas por WhatsApp, llevas el inventario en un Excel que siempre se rompe, o
+              necesitas una plataforma única que no existe en el mercado, nosotros la programamos desde cero.
+              Creamos el "cerebro" (Back-end) y el rostro (Front-end) de tu aplicación web para automatizar el
+              trabajo que hoy te hace perder tiempo.
+            </p>
+            <p class="price reveal" style="--d:.3s">Cotización a medida según la ingeniería requerida <strong>(Desde
+                $400 USD)</strong></p>
+          </div>
+        </article>
+
+        <!-- Servicio 4 (alternado) -->
+        <article class="service service--reverse">
+          <div class="service__visual reveal reveal--right">
+            <!-- Animación: estado del servidor + SSL activo -->
+            <div class="glass mock mock--hosting">
+              <div class="host-head">
+                <span class="host-head__title">Infraestructura Cloud</span>
+                <span class="stock-pill stock-pill--inline">Uptime 99.9%</span>
+              </div>
+
+              <div class="host-rows">
+                <div class="glass host-row">
+                  <div class="host-row__info">
+                    <span class="host-row__label">Servidor Web Online</span>
+                    <div class="sk sk--title host-row__bar host-row__bar--lg"></div>
+                  </div>
+                  <span class="host-row__status host-row__status--ok">● 24/7</span>
+                </div>
+
+                <div class="glass host-row">
+                  <div class="host-row__info">
+                    <span class="host-row__label">Base de Datos &amp; Backups</span>
+                    <div class="sk sk--title host-row__bar host-row__bar--md"></div>
+                  </div>
+                  <span class="host-row__status host-row__status--gold">● Respaldado</span>
+                </div>
+              </div>
+
+              <div class="toast toast--low">
+                <span class="toast__icon">🔒</span>
+                <div><strong>Certificado SSL Activo</strong><small>Conexión HTTPS cifrada y renovada</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="service__text">
+            <span class="service__num reveal">04</span>
+            <h3 class="service__title reveal" style="--d:.1s">Hosting y Mantenimiento <small>Soporte Continuo</small></h3>
+            <p class="reveal" style="--d:.2s">
+              Alojamiento en servidores seguros, configuración de dominio, renovación de certificados SSL y soporte
+              técnico continuo. Nos aseguramos de que tu plataforma esté siempre rápida y online.
+            </p>
+            <p class="price reveal" style="--d:.3s">Desde <strong>$12 USD / mes</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. PROCESO — línea de tiempo que se "llena" con el scroll
+         ============================================================ -->
+    <section class="section" id="proceso">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Proceso</p>
+          <h2 class="section-title reveal" style="--d:.1s">¿Cómo trabajamos <span class="text-gold">juntos?</span></h2>
+        </header>
+
+        <ol class="timeline" id="timeline">
+          <li class="timeline__line" aria-hidden="true"><span id="timelineFill"></span></li>
+
+          <li class="step reveal">
+            <span class="step__dot">1</span>
+            <div class="glass step__card">
+              <h3>Entendemos tu negocio</h3>
+              <p>Sin tecnicismos, hablamos de tus ventas y problemas.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__dot">2</span>
+            <div class="glass step__card">
+              <h3>Diseñamos la estructura</h3>
+              <p>Te mostramos cómo se verá antes de escribir una línea de código.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__dot">3</span>
+            <div class="glass step__card">
+              <h3>Ingeniería y Desarrollo</h3>
+              <p>Construimos la base de datos y la programación profunda.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__dot">4</span>
+            <div class="glass step__card">
+              <h3>Lanzamiento y Acompañamiento</h3>
+              <p>Te enseñamos a usar tu sistema y lo mantenemos seguro.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. CASOS DE ÉXITO — títulos = problema resuelto
+         Para usar capturas reales: reemplazá .case__media por <img src="..." alt="...">
+         ============================================================ -->
+    <section class="section section--deep" id="casos">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Casos de éxito</p>
+          <h2 class="section-title reveal" style="--d:.1s">Problemas reales, <span class="text-gold">resueltos con
+              ingeniería.</span></h2>
+        </header>
+
+        <div class="cases">
+          <!-- Caso 1: Fotografía Vitale -->
+          <article class="glass case reveal">
+            <div class="case__media case__media--b">
+              <div class="case__browser" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span>fotografiavitale.com.ar</span>
+              </div>
+              <div class="case__screen">
+                <img src="img/fotografia-vitale.png" alt="Captura de Fotografía Vitale" loading="lazy" />
+              </div>
+            </div>
+            <div class="case__body">
+              <p class="case__sector">E-commerce &amp; Retail · Fotografía Vitale</p>
+              <h3>Plataforma E-commerce Segura y Gestión Privada</h3>
+              <p>Reconstrucción total de la tienda online. Implementación de verificación antifraude con Mercado Pago,
+                ofuscación de rutas del panel de administración y sistema de seguimiento de analíticas de visitantes.</p>
+              <ul class="case__stats">
+                <li><strong>100%</strong><span>Pagos seguros</span></li>
+                <li><strong>24/7</strong><span>Disponibilidad</span></li>
+              </ul>
+              <p class="case__stack">Django · Python · Mercado Pago API</p>
+              <a href="https://fotografiavitale.com.ar" target="_blank" rel="noopener noreferrer"
+                class="btn btn--gold btn--sm case__cta">
+                Visitar sitio web
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Caso 2: Caminos del Bienestar -->
+          <article class="glass case reveal" style="--d:.1s">
+            <div class="case__media case__media--a">
+              <div class="case__browser" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span>caminosdelbienestar.com</span>
+              </div>
+              <div class="case__screen">
+                <img src="img/caminos-bienestar.png" alt="Captura de Caminos del Bienestar" loading="lazy" />
+              </div>
+            </div>
+            <div class="case__body">
+              <p class="case__sector">Salud y Servicios · Caminos del Bienestar</p>
+              <h3>Plataforma Multi-Catálogo y Reservas Automáticas</h3>
+              <p>Desarrollo de un sistema web integral alojado en PythonAnywhere, con portales de gestión para el
+                negocio, agenda de turnos automatizada e integración directa con WhatsApp para notificaciones.</p>
+              <ul class="case__stats">
+                <li><strong>-80%</strong><span>Tiempo de gestión</span></li>
+                <li><strong>0</strong><span>Errores de agenda</span></li>
+              </ul>
+              <p class="case__stack">Django · PythonAnywhere · SQLite</p>
+              <a href="https://caminosdelbienestar.pythonanywhere.com/" target="_blank" rel="noopener noreferrer"
+                class="btn btn--gold btn--sm case__cta">
+                Visitar sitio web
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. CONTACTO DIRECTO
+         ============================================================ -->
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div class="contact__text">
+          <p class="eyebrow reveal">Contacto directo</p>
+          <h2 class="section-title reveal" style="--d:.1s">Hablemos de <span class="text-gold">tu próximo paso.</span>
+          </h2>
+          <p class="lead reveal" style="--d:.2s">
+            ¿Tienes una idea en mente o un cuello de botella en tu negocio que necesitas digitalizar? Escríbenos.
+            Hablamos en tu idioma, sin jergas técnicas complicadas.
+          </p>
+          <ul class="contact__perks reveal" style="--d:.3s">
+            <li>Asesoría inicial sin costo</li>
+            <li>Respuesta en menos de 24 horas</li>
+            <li>Presupuesto claro, sin letra chica</li>
+          </ul>
+        </div>
+
+        <!-- Formulario conectado directamente a WhatsApp (vía js/main.js) -->
+        <form class="glass form reveal" id="contactForm" novalidate style="--d:.15s">
+          <!-- Honeypot anti-spam: debe quedar vacío -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">No completar</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <input type="text" id="nombre" name="nombre" placeholder=" " autocomplete="name" required />
+            <label for="nombre">Nombre y apellido</label>
+            <small class="field__error"></small>
+          </div>
+
+          <div class="field">
+            <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required />
+            <label for="email">Email</label>
+            <small class="field__error"></small>
+          </div>
+
+          <div class="field">
+            <select id="servicio" name="servicio" required>
+              <option value="" selected disabled></option>
+              <option value="institucional">Tu Vidriera 24/7 (Web Institucional)</option>
+              <option value="ecommerce">Tu Sucursal Automática (E-commerce)</option>
+              <option value="a-medida">Software a Medida y Sistemas Internos</option>
+              <option value="hosting">Hosting y Mantenimiento</option>
+              <option value="no-se">Aún no lo sé, necesito asesoría</option>
+            </select>
+            <label for="servicio">¿Qué necesitas?</label>
+            <small class="field__error"></small>
+          </div>
+
+          <div class="field">
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder=" " required></textarea>
+            <label for="mensaje">Cuéntanos tu idea o problema</label>
+            <small class="field__error"></small>
+          </div>
+
+          <button type="submit" class="btn btn--gold btn--lg btn--block">
+            <span class="btn__label">Agendar una asesoría gratuita</span>
+          </button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#inicio" class="logo logo--small"><span class="logo__mark">N</span><span class="logo__text">NexoDev<span>
+            Studio</span></span></a>
+      <p>© 2026 NexoDev Studio. Todos los derechos reservados.</p>
+      <nav class="footer__social" aria-label="Redes sociales">
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       WHATSAPP FLOTANTE
+       ============================================================ -->
+  <a href="https://wa.me/5492634365327?text=Hola!%20Me%20interesa%20cotizar%20un%20proyecto%20web"
+    class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
+    </svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
