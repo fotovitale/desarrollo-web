@@ -1,5 +1,5 @@
 /* ==================================================================
-   NexoDev Studio — Scrollytelling Premium
+   VM Vitale Martínez | Desarrollo Web — Scrollytelling Premium
    Índice:
      1. Variables (design tokens)      9. Proceso (timeline)
      2. Reset y base                  10. Casos de éxito
@@ -176,21 +176,64 @@ button, input, select, textarea { font: inherit; color: inherit; }
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
   border-color: var(--border);
 }
-.header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 
-.logo { display: flex; align-items: center; gap: 0.7rem; position: relative; z-index: 210; }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  position: relative;
+  z-index: 210;
+}
 .logo__mark {
-  width: 36px; height: 36px; display: grid; place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 10px;
-  font-family: var(--font-display); font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.82rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  padding-right: 0.03em;
   color: #141005;
   background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  box-shadow: 0 6px 18px -6px rgba(212, 175, 55, 0.45);
 }
-.logo__text { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
-.logo__text span { font-weight: 500; color: var(--text-muted); }
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.logo__brand {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+.logo__sep {
+  display: none;
+}
+.logo__sub {
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-top: 0.1rem;
+}
 
 /* Botón de menú (móvil) */
 .nav-toggle {
+  flex-shrink: 0;
   position: relative; z-index: 210;
   width: 44px; height: 44px;
   display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
@@ -288,7 +331,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .compare { display: grid; gap: 1.25rem; }
 .compare__card { padding: 2rem; transition: transform 0.5s var(--ease), border-color 0.5s; }
-.compare__card header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.compare__card header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 1.5rem; }
 .compare__card h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; }
 .compare__card--rent { opacity: 0.85; }
 .compare__card--rent h3 { color: var(--text-muted); }
@@ -677,7 +720,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer { border-top: 1px solid var(--border); padding: 2.5rem 0 5.5rem; }
 .footer__inner { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; }
 .footer p { font-size: 0.85rem; color: var(--text-dim); }
-.logo--small .logo__mark { width: 30px; height: 30px; font-size: 0.85rem; }
+.logo--small .logo__mark { width: 32px; height: 32px; border-radius: 8px; font-size: 0.72rem; }
+.logo--small .logo__text { text-align: left; }
+.logo--small .logo__brand { font-size: 0.88rem; }
+.logo--small .logo__sub { font-size: 0.7rem; }
 .footer__social { display: flex; gap: 1.5rem; }
 .footer__social a { font-size: 0.85rem; color: var(--text-muted); position: relative; transition: color 0.3s; }
 .footer__social a::after {
@@ -762,24 +808,47 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .stock-pill { top: 0.85rem; right: 0.85rem; font-size: 0.65rem; padding: 0.25rem 0.65rem; }
 }
 
+/* ≥ 560px — marca en una sola línea con separador | */
+@media (min-width: 560px) {
+  .logo__text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.42rem;
+  }
+  .logo__brand { font-size: 0.98rem; }
+  .logo__sep {
+    display: inline;
+    color: var(--gold);
+    font-weight: 400;
+    opacity: 0.85;
+  }
+  .logo__sub {
+    font-size: 0.92rem;
+    letter-spacing: -0.005em;
+    margin-top: 0;
+  }
+  .logo--small .logo__brand { font-size: 0.9rem; }
+  .logo--small .logo__sub { font-size: 0.85rem; }
+}
+
 /* ≥ 640px — tablet */
 @media (min-width: 640px) {
   .container { padding: 0 2rem; }
   .compare { grid-template-columns: 1fr 1fr; }
   .form { padding: 2.5rem; }
   .footer { padding: 2.5rem 0; }
-  .footer__inner { flex-direction: row; justify-content: space-between; text-align: left; }
   .whatsapp-float { right: 1.75rem; bottom: 1.75rem; }
 }
 
 /* ≥ 960px — desktop */
 @media (min-width: 960px) {
   .section { padding: 9rem 0; }
+  .footer__inner { flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; }
 
   /* Navegación horizontal */
   .nav-toggle { display: none; }
   .nav {
-    position: static; flex-direction: row; gap: 2.25rem;
+    position: static; flex-direction: row; gap: clamp(1.25rem, 2.1vw, 2.25rem);
     background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
     opacity: 1; visibility: visible;
   }

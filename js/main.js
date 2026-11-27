@@ -1,5 +1,5 @@
 /* ==================================================================
-   NexoDev Studio — Scrollytelling Premium · main.js
+   VM Vitale Martínez | Desarrollo Web — Scrollytelling Premium · main.js
    JavaScript puro, sin dependencias.
    Módulos:
      1. Utilidades
@@ -8,7 +8,7 @@
      4. Navegación activa según sección
      5. Línea de tiempo que se llena con el scroll
      6. Partículas interactivas del Hero (canvas)
-     7. Formulario de contacto (validación + envío al backend)
+     7. Formulario de contacto (validación + envío directo a WhatsApp)
    ================================================================== */
 
 (() => {
@@ -274,7 +274,7 @@
     const mensaje = form.elements.mensaje.value.trim();
 
     const textoWhatsApp = [
-      '¡Hola NexoDev Studio! Quiero agendar una asesoría gratuita.',
+      '¡Hola VM Vitale Martínez | Desarrollo Web! Quiero agendar una asesoría gratuita.',
       '',
       `*Nombre:* ${nombre}`,
       `*Email:* ${email}`,

@@ -7,5 +7,8 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#gold)" />
-  <path d="M18 46V18h7.2l13.6 18.2V18H46v28h-7.2L25.2 27.8V46H18z" fill="#141005" />
+  <path
+    fill="#141005"
+    d="M8 20h5.8l4.7 15.8L23.2 20H29l-7.8 24h-5.4L8 20zm23 24V20h5.2l7.3 12.2L50.8 20H56v24h-5V29.2l-5.7 9.6h-3.6L36 29.2V44h-5z"
+  />
 </svg>
