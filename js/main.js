@@ -117,7 +117,7 @@
     maxParticles: isMobile ? 35 : 110,
     linkDistance: isMobile ? 95 : 130,   // distancia máxima para dibujar líneas
     mouseRadius: 180,
-    colors: ['212,175,55', '47,123,255', '237,237,237'] // dorado, azul, blanco (RGB)
+    colors: ['56,189,248', '59,130,246', '248,250,252'] // cian hielo, azul cobalto, blanco pizarra (RGB)
   };
 
   let particles = [];
